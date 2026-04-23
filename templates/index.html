@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronTrack | Your Fitness Calendar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-background"></div>
+    
+    <main class="container">
+        <header>
+            <div class="logo">
+                <span class="icon">🏋️‍♂️</span>
+                <h1>IronTrack</h1>
+            </div>
+            <div class="month-selector">
+                <button id="prevBtn" class="nav-btn">&lt;</button>
+                <h2 id="currentMonthYear">May 2024</h2>
+                <button id="nextBtn" class="nav-btn">&gt;</button>
+            </div>
+        </header>
+
+        <section class="calendar-card">
+            <div class="days-header">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="calendarGrid" class="calendar-grid">
+                <!-- Days will be injected here -->
+            </div>
+        </section>
+
+        <!-- Modal for adding/editing split -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content glass">
+                <span class="close-btn">&times;</span>
+                <h3 id="modalDate">April 23, 2024</h3>
+                <form id="workoutForm">
+                    <input type="hidden" id="selectedDate">
+                    <div class="form-group">
+                        <label for="splitInput">Workout Split</label>
+                        <input type="text" id="splitInput" placeholder="e.g. Push, Legs, Upper Body" required>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="switch">
+                            <input type="checkbox" id="restDayToggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Rest Day?</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notesInput">Notes / PRs</label>
+                        <textarea id="notesInput" placeholder="How did it go? Any new personal records?"></textarea>
+                    </div>
+
+                    <button type="submit" class="save-btn">Save Workout</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/calendar.js') }}"></script>
+</body>
+</html>
